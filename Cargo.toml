@@ -1,0 +1,35 @@
+[package]
+name = "raw-thumbnailer"
+version = "0.1.0"
+edition = "2024"
+description = "Fast Nautilus/GNOME thumbnailer for camera RAW files (RAF, ARW)"
+license = "MIT"
+readme = "README.md"
+exclude = ["tests/files/"]
+keywords = ["raw", "thumbnail", "gnome", "nautilus", "camera"]
+categories = ["multimedia::images", "command-line-utilities"]
+rust-version = "1.88"
+
+[dependencies]
+fast_image_resize = "6"
+jpeg-decoder = { version = "0.3", default-features = false }
+memmap2 = "0.9"
+png = "0.18"
+thiserror = "2"
+
+[dev-dependencies]
+criterion = { version = "0.5", default-features = false }
+
+[[bench]]
+name = "thumbnail"
+harness = false
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Optimize dependencies in debug/test builds too (JPEG decoding is very slow unoptimized).
+[profile.dev.package."*"]
+opt-level = 3

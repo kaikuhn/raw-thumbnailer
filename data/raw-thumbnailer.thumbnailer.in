@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=@BINDIR@/raw-thumbnailer
+Exec=@BINDIR@/raw-thumbnailer %i %o %s
+MimeType=image/x-fuji-raf;image/x-sony-arw;
