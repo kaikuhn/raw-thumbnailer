@@ -78,17 +78,21 @@ pub fn decode_scaled(data: &[u8], min_w: u32, min_h: u32) -> Result<Decoded> {
         P::L8 => pixels.iter().flat_map(|&l| [l, l, l]).collect(),
         // 16 bit (lossless JPEG only), big-endian → high byte.
         P::L16 => pixels
-            .chunks_exact(2)
-            .flat_map(|c| [c[0], c[0], c[0]])
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .flat_map(|&[hi, _]| [hi, hi, hi])
             .collect(),
         // Practically never found in RAW previews; simple conversion without
         // color management. jpeg-decoder already returns non-inverted CMYK.
         P::CMYK32 => pixels
-            .chunks_exact(4)
-            .flat_map(|c| {
-                let k = 255 - c[3] as u32;
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .flat_map(|&[c, m, y, k]| {
+                let k = 255 - k as u32;
                 let f = |v: u8| ((255 - v as u32) * k / 255) as u8;
-                [f(c[0]), f(c[1]), f(c[2])]
+                [f(c), f(m), f(y)]
             })
             .collect(),
     };

@@ -6,7 +6,7 @@ DESTDIR  ?=
 BIN := target/release/raw-thumbnailer
 THUMBNAILER := target/raw-thumbnailer.thumbnailer
 
-.PHONY: all build test bench lint install uninstall clean-cache clean
+.PHONY: all build test bench lint coverage coverage-lcov install uninstall clean-cache clean
 
 all: build
 
@@ -26,6 +26,15 @@ bench:
 lint:
 	cargo fmt --check
 	cargo clippy --all-targets -- -D warnings
+
+# Requires: cargo install cargo-llvm-cov && rustup component add llvm-tools-preview
+# HTML report with uncovered lines highlighted, opened in the browser.
+coverage:
+	cargo llvm-cov --html --open
+
+# lcov.info for editor integration (e.g. VS Code "Coverage Gutters").
+coverage-lcov:
+	cargo llvm-cov --lcov --output-path lcov.info
 
 install: build $(THUMBNAILER)
 	install -Dm755 $(BIN) $(DESTDIR)$(BINDIR)/raw-thumbnailer

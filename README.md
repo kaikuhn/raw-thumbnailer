@@ -1,5 +1,9 @@
 # raw-thumbnailer
 
+[![CI](https://github.com/kaikuhn/raw-thumbnailer/actions/workflows/ci.yml/badge.svg)](https://github.com/kaikuhn/raw-thumbnailer/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/kaikuhn/raw-thumbnailer/graph/badge.svg)](https://codecov.io/gh/kaikuhn/raw-thumbnailer)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A fast thumbnailer for camera RAW files in Nautilus/GNOME, written in Rust.
 Currently supports **Fujifilm RAF** and **Sony ARW**.
 
@@ -114,7 +118,11 @@ impl RawFormat for Nef {
 cargo test        # unit and integration tests
 cargo bench       # Criterion benchmarks
 make lint         # rustfmt + clippy -D warnings
+make coverage     # HTML coverage report in the browser (needs cargo-llvm-cov)
 ```
+
+CI uploads coverage to [Codecov](https://codecov.io/gh/kaikuhn/raw-thumbnailer),
+which shows uncovered lines per file.
 
 | Location               | Covers |
 |------------------------|--------|
