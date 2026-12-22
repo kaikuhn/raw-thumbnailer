@@ -31,9 +31,35 @@ entropy decoding dominates the runtime.
 
 ## Installation
 
-Download the archive for your architecture (`x86_64` or `aarch64`) from the
-[Releases](../../releases) page. The binaries need glibc 2.35 or newer (any
-current distribution).
+Prebuilt binaries are available for `x86_64` and `aarch64` Linux and need
+glibc 2.35 or newer (any current distribution).
+
+### Quick install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kaikuhn/raw-thumbnailer/main/dist/get.sh | sh
+```
+
+The [script](dist/get.sh) downloads the latest release for your architecture into a
+temporary directory, verifies its checksum and runs the bundled `install.sh`
+(asking for `sudo`). `VERSION=v0.1.0` installs a specific release, `PREFIX=/usr`
+changes the location, e.g. `curl -fsSL … | PREFIX=/usr sh`.
+
+Then regenerate existing thumbnails:
+
+```sh
+rm -rf ~/.cache/thumbnails/* && nautilus -q
+```
+
+To uninstall:
+
+```sh
+sudo rm /usr/local/bin/raw-thumbnailer /usr/local/share/thumbnailers/raw-thumbnailer.thumbnailer
+```
+
+### Manual install
+
+Download the archive for your architecture from the [Releases](../../releases) page:
 
 ```sh
 tar xzf raw-thumbnailer-v*-x86_64-linux.tar.gz
